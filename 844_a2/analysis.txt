@@ -1,0 +1,71 @@
+
+PERFORMANCE ANALYSIS
+====================
+
+1. VERTEX-TO-ITERATION RATIO
+-----------------------------
+The vertex-to-iteration ratio indicates how efficiently the tree grows. 
+A ratio close to 1.0 means almost every iteration adds a new vertex.
+
+ℓ = 25 (Wide Gap):  0.8336 (83.36%)
+ℓ = 4 (Narrow Gap): 0.5422 (54.22%)
+
+Interpretation:
+- For ℓ = 25, the ratio is 0.8336, meaning approximately 83.4% of 
+  iteration attempts successfully add a vertex to the tree.
+- For ℓ = 4, the ratio drops to 0.5422 (54.2%), indicating that 
+  fewer attempts succeed due to the narrow passage.
+- The narrow gap causes more collision rejections, reducing tree growth efficiency.
+
+2. DISTRIBUTION ANALYSIS
+------------------------
+
+Position (Central Tendency):
+- Median iterations for ℓ = 25: 334
+- Median iterations for ℓ = 4:  1286
+- Ratio (ℓ=4 / ℓ=25): 3.85x
+
+The narrow gap requires approximately 3.9 times more iterations 
+to find a solution, demonstrating the increased difficulty of the problem.
+
+Shape and Spread:
+- ℓ = 25 histogram: The distribution shows a relatively narrow spread with
+  most solutions found within a predictable range. This indicates consistent 
+  performance when the gap is wide.
+
+- ℓ = 4 histogram: The distribution shows a much wider spread with 
+  more variability. Some trials find the narrow passage quickly, while others
+  take significantly longer, resulting in a right-skewed distribution.
+
+3. VERTICES ANALYSIS
+--------------------
+- Median vertices for ℓ = 25: 278
+- Median vertices for ℓ = 4:  697
+
+The number of vertices closely tracks iterations, confirming that the vertex-to-
+iteration ratio is a key performance indicator. The narrow gap requires building
+a larger tree to eventually find the passage.
+
+4. SOLUTION PATH LENGTH
+-----------------------
+- Median path length for ℓ = 25: 105.00
+- Median path length for ℓ = 4:  152.19
+
+The narrow gap configuration produces longer paths (1.45x) due to the 
+constrained geometry forcing more circuitous routes through the small gaps.
+
+5. KEY INSIGHTS
+---------------
+• The narrow passage problem (ℓ = 4) is significantly harder for RRT, requiring
+  3.9x more iterations on average.
+
+• The vertex-to-iteration ratio decreases from 0.834 to 0.542, showing
+  that many extension attempts fail due to collisions in the narrow gap.
+
+• The wider spread in the ℓ = 4 distribution indicates higher variance in 
+  performance - the random sampling nature of RRT means some runs get "lucky"
+  and find the passage early, while others explore extensively before succeeding.
+
+• This demonstrates a fundamental limitation of basic RRT: its performance
+  degrades substantially in narrow passage scenarios. Advanced variants like
+  RRT* or informed sampling strategies can help address this limitation.

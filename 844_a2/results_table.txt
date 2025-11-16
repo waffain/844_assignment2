@@ -1,0 +1,15 @@
+
+Table 1: Results for RRT on Two Different Gap Widths
+================================================================
+
+Experiment       | ℓ = 25                    | ℓ = 4
+-----------------------------------------------------------------
+Trials           | 100                       | 100
+Success Rate     | 100/100 (100.0%)          | 100/100 (100.0%)
+Median Iterations| 333.5                     | 1285.5
+Median Vertices  | 278.0                     | 697.0
+Median Path Len  | 105.00                    | 152.19
+Mean Iterations  | 358.1                     | 1331.3
+Mean Vertices    | 294.1                     | 718.1
+Mean Path Length | 106.24                    | 152.48
+================================================================
